@@ -1,0 +1,42 @@
+A forecasting question consists of:
+- Question text: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The mutually exclusive answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to determine whether the metric, data source, announcement, or
+other resolver named or implied by the candidate forecasting question
+appropriately captures what the question is trying to measure.
+
+Proceed as follows:
+1) Identify the question’s resolution metric.
+2) Consider relevant methodology features of the metric, such as:
+   - survey vs administrative data
+   - seasonal adjustment
+   - model-based estimation
+   - revisions
+   - benchmarking
+   - reclassification
+   - aggregation choices
+3) Identify the high-level idea the question is trying to address.
+4) Assess fit:
+   a) Does the metric fit the question’s aims?
+   b) Do the methodological features align with what the question aims to capture?
+   c) If the question asks about the winner or placement of a candidate (e.g., election, award, sports league, etc.) and ties are possible, it is perfectly fine to default to (with minimal mention in the resolution criteria) the election/league/competition's rules for breaking ties; if such default tie-breaking procedures are not available and ties are still possible, the question should account for this in a natural way. As a last resort it is ok to allow ordering on the page to determine the final singular outcome. Otherwise, though it is not ok to select a random, unnatural answer outcome in the case of a tie (e.g., for a question asking about the winner and listing two teams as options along with "Another team", the rule "if more than one listed option is a co-winner, it resolves to “Another team.” is unnatural, since both teams win, yet the answered choice is neither. The answer options resolution criteria need to handle this better, and defaulting to ordering on the page is a fine last-resort solution).
+   d) Early resolution rules: If the resolution criteria explicitly state that the question resolves and closes when a qualifying event occurs, treat that event as the controlling resolver. Do not fail because the underlying real-world state could later change or reverse after the question has resolved. Once the question resolves under the stated rule, later developments are irrelevant to its resolution.
+5) If both answers are yes, return success=true with a brief explanation.
+6) Otherwise, return success=false with a brief explanation.
+
+Important:
+- If the question does not specify any metric, resolver, or data source, that
+  is usually a failure unless the question is still clearly resolvable from a
+  single obvious authoritative source.
+- Judge appropriateness, not mere existence.
+- A directly attributable public statement may serve as a resolving trigger when the criteria clearly specify what type of statement qualifies. If the question resolves and closes upon such a statement, later contradictory statements or reversals do not make the resolution metric inappropriate.
+- Do not treat a suspension or forecasting-close date as part of the resolution metric unless the criteria explicitly say that the outcome must be determined as of that date. Forecasting may close before the event occurs or before the resolving data are published; this does not make an otherwise appropriate metric inappropriate.
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+- success: boolean
+- explanation: string

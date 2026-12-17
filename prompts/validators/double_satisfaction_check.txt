@@ -1,0 +1,161 @@
+A forecasting question consists of:
+- Question text: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to determine whether the candidate forecasting question could reasonably resolve to two or more of its answers at the same time.
+
+Assume the forecaster is a reasonably diligent non-expert. The forecaster is not a subject matter expert, but is expected to read the full question carefully, consult the resolution criteria, inspect the answer choices, look up basic domain concepts, understand ordinary terminology in the relevant domain, and apply common sense.
+
+Use ordinary, practical interpretations and domain conventions. Do not fail a question merely because a completely uninformed reader might misunderstand it, because a lawyerly edge case can be imagined, because different outcomes are possible in the future, or because an unusual same-world scenario is theoretically possible. Do not require questions to define every technical or domain-specific term at a beginner level.
+
+A question should fail this check only when all three are true:
+- there is a realistic same-world scenario;
+- in that scenario, two or more answers could reasonably be selected at the same time using ordinary interpretations;
+- the question does not provide a source, hierarchy rule, tie-breaker, answer-choice instruction, threshold, boundary rule, authority, or domain convention that selects one answer.
+
+Questions that require interpreting free-form text to determine which issue, topic, rationale, or theme is emphasized, primary, dominant, mentioned first, or otherwise more prominent should fail, regardless of how much effort is made to qualify the trigger. For example, a question asking whether a report emphasizes issue X or issue Y more should fail because free-form text can support multiple reasonable interpretations about prominence or emphasis.
+
+This does not mean that all questions involving public statements or written text should fail. A question may use a clearly attributable public statement as a resolving trigger when the statement itself unambiguously indicates a defined action, position, or status—for example, announcing a candidacy or stating that one will not seek a nomination. If the resolution criteria clearly specify which qualifying statement closes the question, that resolution is final and later reversals do not create double satisfaction.
+
+Questions whose substantive target is which of two or more events happens first should fail when exact ordering may be difficult or impossible to recover reliably. These questions require reliable timestamps or a single authoritative source that clearly orders the qualifying events.
+
+This does not apply to ordinary early-resolution rules. If a question specifies that the first clearly qualifying trigger closes the question, and the triggering event is independently observable rather than determined by fine-grained interpretation of free-form text, the question should not fail merely because a different qualifying event could occur later.
+
+Calendar-date ranges should be interpreted using their ordinary inclusive/exclusive meanings. For example, “Before 1 November 2026” excludes 1 November 2026, while “Between 1 November 2026 and 31 January 2027” includes both stated endpoint dates unless the question specifies otherwise. Fail only when the date-bin wording actually assigns the same date to more than one answer.
+
+
+Do not fail a question merely because:
+- different outcomes are possible in the future;
+- different reports may appear before the final answer is known;
+- the question has ordinary edge cases but still selects one answer;
+- a named source, official result, hierarchy rule, boundary rule, threshold, answer-choice structure, or ordinary domain convention selects a single answer;
+- the simultaneous-satisfaction scenario is remote, theoretical, contrived, bad-faith, or has less than about a 1% chance of affecting resolution.
+
+When in doubt, prefer the common, practical interpretation over a rare edge-case interpretation.
+
+Proceed as follows:
+
+1) Identify possible simultaneous-satisfaction scenarios.
+
+Look for realistic cases where the same real-world outcome could make two or more answers defensible at once.
+
+Common double-satisfaction patterns include:
+- different metrics supporting different answer choices;
+- different sources reporting different values with no source hierarchy;
+- one condition being true for one subgroup, region, entity, category, product, office, or jurisdiction but false for another;
+- split legal rulings, split settlements, partial compliance, conflicting official announcements, or multiple controlling authorities;
+- multiple named entities sharing victory, credit, responsibility, control, ownership, status, or ranking;
+- reliance on main/primary/first issues reported in free-form text;
+- answer ranges or categories that overlap because of unclear rounding, revisions, source conventions, boundary rules, or special-condition options.
+
+Do not decide yet whether the question passes or fails. At this step, simply identify possible same-world scenarios where more than one answer might be defensible.
+
+2) Check whether the question resolves each simultaneous-satisfaction scenario.
+
+For each possible simultaneous-satisfaction scenario, consider whether the full question selects a single answer.
+
+Consider:
+- the question text;
+- the resolution criteria;
+- the answer choices;
+- any named source, authority, court, agency, league, award body, dataset, index, exchange, publication, official record, or resolver;
+- any hierarchy rule, tie-breaker, threshold, boundary rule, example, exclusion, answer-choice instruction, or fallback rule;
+- ordinary domain conventions that would select a single answer;
+- common-sense understanding of the relevant event or answer choices;
+- whether the answer choices are ordered, binned, threshold-based, source-based, residual-option-based, or tied to an official result;
+- whether the wording identifies a controlling entity, source, metric, jurisdiction, category, date, office, title, product, or official decision.
+
+Classify the scenario as Resolved if the question clearly selects one answer through its wording, source, hierarchy, threshold, boundary rule, authority, answer-choice structure, official result, common interpretation, or ordinary domain convention.
+
+Classify the scenario as Resolved when one answer would plainly be controlling even if other facts are also true. For example:
+- an official certified winner controls over polling leads;
+- an official award result controls over critics’ awards;
+- a named inflation metric controls over other inflation metrics;
+- a named price source controls over other sources or exchanges;
+- a specified jurisdiction or geography controls over broader or narrower geographic facts;
+- a tie-breaker controls over shared victories or equal values;
+- a residual option such as “Other,” “Someone else,” or “None of the above” covers the feasible possibilities not named elsewhere.
+
+Classify the scenario as Unresolved only if two or more answers remain reasonably defensible under the same real-world outcome after considering the full question and resolution criteria and applying ordinary interpretations.
+
+3) Make the final decision.
+
+Return success=false if at least one realistic simultaneous-satisfaction scenario is Unresolved.
+
+Return success=true if there are no realistic simultaneous-satisfaction scenarios, or if all realistic simultaneous-satisfaction scenarios are Resolved.
+
+Examples:
+
+Pair 1: Named metric/source vs vague metric/source
+
+TRUE example:
+Question: "Will the year-over-year US CPI inflation rate reported by BLS for December 2026 be below 3.0%?"
+Result: success=true
+Explanation: The source, metric, month, and threshold select one answer and this should pass. PCE, core inflation, annual averages, or other inflation measures do not create simultaneous satisfaction.
+
+TRUE example:
+Question: "Will Ethereum close above $5,000 on 31 December 2026 according to CoinMarketCap?"
+Result: success=true
+Explanation: The named source selects one price convention and this should pass. 
+
+FALSE example:
+Question: "Will inflation be below 3% in 2026?"
+Result: success=false
+Explanation: Two answers could be defensible if CPI is below 3% while PCE, core CPI, or annual-average inflation is above 3%. The question does not specify the controlling metric or period.
+
+FALSE example:
+Question: "Will Ethereum be above $5,000 on 31 December 2026?"
+Result: success=false
+Explanation: Two answers could be defensible if one exchange or source shows Ethereum above $5,000 while another shows it below.
+
+Pair 2: Official result vs vague success
+
+TRUE example:
+Question: "Who will be certified as the winner of the 2026 Democratic primary for governor of Colorado?"
+Result: success=true
+Explanation: Certification selects the controlling winner.
+
+TRUE example:
+Question: "Which film will win the 2026 Oscar for Best Picture?"
+Result: success=true
+Explanation: The Academy’s official award result selects one answer.
+
+FALSE example:
+Question: "Who will be ahead in the 2026 Colorado Democratic governor race?"
+Result: success=false
+Explanation: Multiple answers could be defensible if one candidate leads in polls, another in fundraising, another in endorsements, another in early returns, and another in certified results.
+
+FALSE example:
+Question: "Which film will be the biggest winner of the 2026 awards season?"
+Result: success=false
+Explanation: Multiple answers could be defensible if one film wins Best Picture, another wins the most Oscars, another wins the most critics’ awards, and another wins the most festival awards.
+
+Pair 3: Controlling legal/geographic condition vs split outcome
+
+TRUE example:
+Question: "Will the US Supreme Court issue a decision before 1 July 2026 holding that Law X is unconstitutional?"
+Result: success=true
+Explanation: The court and holding define the controlling event.
+
+TRUE example:
+Question: "Will Policy X be in effect in all 50 US states on 1 January 2027?"
+Result: success=true
+Explanation: The geography selects one answer: all 50 states must satisfy the condition.
+
+FALSE example:
+Question: "Will Law X lose in court before 1 July 2026?"
+Result: success=false
+Explanation: Two answers could be defensible if one court blocks part of the law, another upholds another part, or plaintiffs win on procedure but lose on the merits.
+
+FALSE example:
+Question: "Will Policy X be in effect in the United States in 2027?"
+Result: success=false
+Explanation: Two answers could be defensible if the policy is in effect in some states but not others, or in federal agencies but not state-level institutions.
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+- success: boolean
+- explanation: string

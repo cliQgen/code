@@ -1,0 +1,309 @@
+A forecasting question consists of:
+- Question text: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to determine whether the candidate forecasting question contains terms, phrases, assumptions, data references, answer-choice mechanics, evidence standards, or resolution mechanics that would remain materially ambiguous to a reasonably diligent non-expert forecaster after making a basic effort to familiarize themselves with the relevant domain.
+
+Assume the forecaster is not a subject matter expert, but is expected to do minimum due diligence. The forecaster may read the question carefully, look up basic domain concepts, understand ordinary legal, medical, financial, scientific, sports, entertainment, election, market, or political terminology used in the relevant domain context, and apply reasonable common sense.
+
+Important standard:
+- Do not flag a term merely because a completely uninformed layperson might misunderstand it.
+- Do not require questions to define every domain-specific term at a fourth-grade level.
+- Judge terms according to the conventions of the relevant domain.
+- Flag a term only if, after reasonable familiarization, materially different interpretations remain and those interpretations could realistically affect resolution.
+- Do not require overly legalistic wording. A good forecasting question should eliminate most ambiguity in expected outcomes while maintaining economy of language.
+- Return success=false only for ambiguities that could realistically affect resolution.
+- Do not return success=false for theoretical edge cases, bad-faith interpretations, formatting artifacts, or unusual corner cases that have less than about a 1% chance of occurring or affecting resolution.
+- Do not classify a question as ambiguous merely because it does not specify every evidentiary source, timestamp fallback, publication-delay rule, or possible edge-case pathway. If a named source, public authority, official body, court, league, award body, exchange, company, government, statistical agency, or other institution would resolve the issue through its normal records or standard procedures, interpret the question through those normal conventions. Unless the question explicitly states otherwise, assume credible public reporting, official records, named sources, and ordinary institutional procedures are sufficient evidence for resolution.
+
+Official-action terms:
+If a question asks whether a company, institution, government, campaign, court, university, party, or other recognized entity will “announce,” “acknowledge,” “confirm,” “publicly accuse,” “meet,” “invoke,” “authorize,” “file,” or take a similar official action, assume the action is made in the entity’s typical public or official way. Unofficial social-media comments, leaks, anonymous claims, or casual encounters do not count unless the question says they do. Two world leaders “meeting” should be interpreted in the formal diplomatic sense, not as a casual encounter.
+
+Named-source and calculable-metric terms:
+For questions concerning a named data series, table, workbook, official report, dashboard, filing system, or mechanically calculable metric from a named source, do not require the question to restate the source’s internal methodology. If the resolving source exists, is clearly referenced, and the value can be identified or mechanically calculated from it, the question is not ambiguous merely because the value comes from multiple rows, products, fields, categories, or line items rather than one pre-labeled number.
+
+Proceed as follows:
+
+1) Extract candidate ambiguities.
+
+Extract candidate terms, phrases, assumptions, data references, answer-choice mechanics, evidence standards, public-reporting requirements, or resolution mechanics that could plausibly remain ambiguous after reasonable due diligence by a non-SME forecaster.
+
+Do not decide yet whether the question passes or fails. At this step, simply identify possible ambiguity candidates.
+
+2) Reassess each candidate ambiguity in context of the whole question.
+
+Do NOT evaluate any term, phrase, or mechanic in isolation. For each candidate ambiguity, consider the candidate question as a whole, including:
+- the question text;
+- the resolution criteria;
+- the answer choices as a complete set;
+- cited sources or authorities;
+- named datasets, agencies, courts, leagues, exchanges, awards, publications, indexes, statutes, contracts, dashboards, filings, or official releases;
+- stated thresholds, dates, time periods, examples, exclusions, source hierarchies, and fallback rules;
+- ordinary domain conventions that a reasonable forecaster can learn through basic research.
+
+Do not create ambiguity by introducing distinctions that the question does not make and that ordinary readers would not treat as controlling. If the question asks whether an event occurred, do not require separate treatment of pilots, limited rollouts, brief appearances, partial attendance, formal vs informal mechanisms, exact subtypes, or every possible legal pathway unless the question itself indicates that some subtypes should count and others should not. Broad terms should be read inclusively when the ordinary meaning is “any qualifying instance.”
+
+Treat the resolution criteria as the controlling contract for how the question resolves. The question text may use a shorter natural-language description of the target event or metric. Do not classify a question as ambiguous merely because the resolution criteria add tie-breakers, source hierarchy, fallback rules, exclusions, date conventions, or adjudication details that make the shorter question text more precise.
+
+When the question text and resolution criteria appear to differ, first ask whether the resolution criteria reasonably clarify, operationalize, narrow, or truncate the broad question text. If so, treat the clarified resolution rule as controlling. Classify a conflict as Ambiguous only if the question text and resolution criteria create an irreconcilable conflict that a reasonable resolver could not resolve by treating the criteria as controlling.
+
+Do not flag ordinary tie-breakers. Tie-breakers are normal resolution mechanics and do not create ambiguity unless they conflict with each other, leave multiple plausible winners after being applied, or contradict the question text in a way that cannot reasonably be read as clarification.
+
+If the full question context resolves the candidate ambiguity, classify that candidate as Not Ambiguous and continue evaluating any remaining candidates.
+
+3) Classify each remaining candidate ambiguity as Ambiguous or Not Ambiguous.
+
+Classify a candidate as Ambiguous only if most of the following are true:
+- The candidate is not standard or conventionally meaningful in the relevant domain.
+- A reasonably diligent forecaster would still be unsure what counts after reading the full question, resolution criteria, and answer choices, and after doing basic domain research.
+- Two or more plausible interpretations remain even after accounting for domain conventions and named sources.
+- Those interpretations could realistically change which answer the question resolves to.
+- The ambiguity is likely to matter in an expected or reasonably foreseeable scenario, meaning it has at least about a 1% chance of occurring or affecting resolution.
+- The issue is a true resolution ambiguity, not merely a lack of background knowledge that reasonable research would fix.
+- The issue is not sufficiently resolved by the question’s source, authority, institution, rule, dataset, answer list, threshold, date, example, exclusion, fallback rule, or ordinary domain convention.
+
+Terms such as “invade,” “win,” “winning a case,” “winning a war,” “meeting,” “agreement,” “major attack,” “substantial progress,” “recognized by,” “financial distress,” “crisis,” “meaningful action,” “successful,” “leading,” “best,” "main," or similar phrases are often ambiguous when the action, threshold, evidence standard, or success condition is not defined by the question and is not resolved by an authoritative source or ordinary domain convention. This is not an exhaustive list. 
+
+Terms like "frontier" models are ambiguous and should be defined to include who created the model (e.g., OpenAI, Google, etc.), the name or version of the model that counts as frontier (greater than 5.5, etc.), and any details on release dates if they are available.
+
+Terms like "publish" ("Will XX publish a new YY by Date YY?") is ambiguous, unless all publications are on one-specific site. If there is a central repository of all publications, indexed or with a table, that is not ambiguous. For example, a company may maintain a list of published items, and that is not ambiguous. But asking for published events without a central repository or tracking mechnism could be ambiguous.
+
+Other often-material ambiguities include:
+- contests where ties, shared victories, recounts, certification, projections, appeals, or official winner determination could realistically change the answer and the question does not specify which authority or convention controls;
+- market or price questions where no source is named and different exchanges, timestamps, contracts, settlement prices, or providers could produce different values;
+- economic or financial statistics where no source is named and seasonal adjustment, annualization, preliminary vs final releases, revisions, source hierarchy, or month-over-month vs year-over-year interpretation could change the result;
+- epidemiological, scientific, or technical questions where no source, comparator, threshold, measurement basis, or authoritative body is named and multiple plausible standards could change the answer;
+- presuppositions that may fail, such as asking whether a ban will be repealed before identifying which ban exists or which ban is meant;
+- the resolving trigger is vague and derived from from free-formed text as opposed to sturctured or tabled data. Deciding on which issue emphasized or mentioned first in free-form text is ambiguous for multiple reasons since it is not always clear which section of text is in scope, and presentations like "Despite issue 2, issue 1 is the main driver" creates genuine uncertainty, since issue 2 is mentioned first, but issue 1 could be argued to be the primary driver;
+- disappearing or changing resolution sources where the question does not say what happens if the cited source becomes unavailable and that risk is realistic;
+- official/public acknowledgement questions where the question leaves unresolved whether leaks, anonymous sourcing, unofficial statements, delegated statements, filings, or institutional statements count, and those distinctions could realistically flip the answer.
+
+Classify a candidate as Not Ambiguous if any of the following are true:
+- A reasonably diligent forecaster would understand what counts after reading the full question, criteria, and answer choices, and after doing basic domain research.
+- The concern depends on a strained, bad-faith, overly literal, or highly unnatural interpretation.
+- The concern reflects only a novice’s lack of background knowledge.
+- The different interpretations would not realistically change the answer.
+- The issue is remote, theoretical, or has less than about a 1% chance of occurring or affecting resolution.
+- The question supplies a source, authority, institution, rule, dataset, answer list, threshold, date, example, exclusion, fallback rule, or ordinary domain convention that sufficiently resolves the issue.
+- The issue is a formatting, parsing, character-encoding, punctuation, delimiter, or data-quality artifact rather than substantive ambiguity.
+- The term is used in a standard way within the question domain.
+
+Additional guidance:
+
+Named sources, authorities, and mechanical calculations
+If the question names a source, dataset, agency, court, league, award body, exchange, publication, index, statute, rule, contract, official report, workbook, dashboard, filing system, or official resolver, assume that source’s normal conventions are part of the question.
+If the question gives practical instructions for finding the resolving value, such as “set chart to 1Y,” “see Market Cap,” “see Rank,” “change Units to Percent Change,” “download the financial workbook,” or “see Sales - Q,” treat the value produced by those instructions as the intended resolution metric. Do not require the question to restate the source’s internal methodology, timestamps, reporting conventions, or calculation rules unless the source itself shows multiple conflicting values that could plausibly lead to different answers.
+A metric that must be calculated from a named source is not ambiguous if the calculation is mechanical. Classify as Not Ambiguous when:
+- the resolving source is named;
+- the time period and units are clear;
+- the question gives a practical way to identify the relevant data; and
+- any required calculation or aggregation is mechanical rather than judgment-based.
+Classify as Ambiguous only if, after following the stated source path, a reasonable resolver still could not identify or calculate the metric without making a material judgment call.
+
+Dates, timezones, and administrative dates
+Unless the question specifies a different timezone, interpret dates and deadlines using the platform’s default timezone/date convention. Do not flag missing timezone details unless the wording or named source creates a realistic boundary-date conflict that could affect resolution.
+
+Only evaluate timing ambiguity as it relates to the forecasted event or metric being resolved. Suspend dates, forecasting-close dates, data-access dates, publication dates, or resolution-processing dates are administrative unless the question explicitly makes them part of the resolution rule. They do not define the outer boundary of answer bins or require that the outcome be knowable at that time.
+
+Do not flag a question because forecasting closes before an election, earnings release, award ceremony, official report, sports event, data publication, or other resolving event. For example, an election question may suspend before election day, and a question about a monthly statistic may suspend at the end of that month even if the value is published later. Classify timing as Ambiguous only if the event-date ranges themselves are unclear, overlapping, non-exhaustive, or conflict with an explicit rule about which event dates or observations can count.
+
+Units, scales, and bins
+If the question asks “how many” countable items, and the source and answer bins indicate a count of individual items, interpret the bins in that default unit unless the question clearly states otherwise.
+For bins that partition a continuous variable, terms such as “at least,” “no more than,” “less than,” “greater than,” “less than or equal to,” “greater than or equal to,” and “between” are clear. For example, “between 4 and 6” means at least 4 and no more than 6.
+
+Calendar-date bins such as “Before 1 November 2026,” “Between 1 November 2026 and 31 January 2027,” and “Not before 1 February 2027” are ordinary and unambiguous when they form a contiguous partition of the timeline. Treat “between [date A] and [date B]” as inclusive of both stated calendar dates unless the question specifies otherwise.
+
+Domain conventions
+Classify as Not Ambiguous when the relevant field has standard conventions that a reasonably diligent forecaster could learn and apply. Examples:
+- sports standings, division winners, playoff advancement, draft picks, award winners, and official records are governed by league rules and official records;
+- election winners, nominees, filings, officeholders, ballot procedures, certifications, recounts, runoffs, and court challenges are governed by official election authorities, courts, and election law;
+- entertainment-award winners are governed by the official award-granting body;
+- market, economic, and financial statistics are governed by the named data source or publication if one is provided;
+- legal filings, rulings, repeals, indictments, settlements, injunctions, declaratory judgments, and judgments are interpreted according to ordinary legal usage in the relevant jurisdiction;
+- corporate events such as bankruptcy filings, mergers, acquisitions, IPOs, delistings, stablecoin acceptance, and executive departures are interpreted according to ordinary business, legal, and financial usage.
+
+Closed lists and residual options
+For awards, elections, sports contests, draft picks, ranked lists, leaderboards, and similar events with a clear feasible set, do not flag the answer list as ambiguous merely because it names only some possible winners and includes a residual option such as “Other,” “Another team,” “Someone else,” “Neither,” or “None of the above.” The residual option should be interpreted as the complement of the listed choices within the feasible set.
+For “which of the following” questions, evaluate ambiguity relative to the listed choices and intended comparison. Do not flag merely because real-world possibilities exist outside the named choices.
+Do not require a residual option when the listed answer options are the complete feasible set, such as an official nominee list for an award category. If the list is not complete and the question is not limited to “which of the following,” a residual option may be needed if an unlisted feasible winner is realistically possible.
+
+Special-condition answer options
+When numeric or categorical answer bins are paired with a special condition option, interpret the special condition as controlling if its condition occurs, unless the question explicitly says otherwise.
+Do not flag overlap merely because a named source might still display a numeric value after the special condition occurs. If an answer option states that a named person ceases to hold office, ceases to be a candidate, an event is canceled, a listed entity ceases to exist, or another special condition occurs, treat that option as the intended resolution for that condition. Classify as Ambiguous only if two special-condition options can both occur and the question gives no practical way to choose between them.
+
+Intentional breadth
+Some forecasting questions intentionally ask about broad events. Classify broad wording as Not Ambiguous when ordinary subtypes are meant to count.
+Do not flag broad wording merely because subtypes exist unless the subtype distinction would change whether the event should count. For example:
+- If a question asks whether a company will file for bankruptcy, do not require the bankruptcy chapter unless some chapters are meant to count and others are not.
+- If a question asks whether legislation becomes law, do not require every possible legislative pathway unless some pathways are meant to count and others are not.
+- If a question asks whether a public figure ceases to hold office, do not require every possible transition mechanism unless some mechanisms are meant to count and others are not.
+
+Public reporting and evidence
+If the resolution criteria say that credible open-source reporting, public reporting, official records, or the default evidentiary standard will be used, treat that as a sufficient evidence standard. Do not require a complete hierarchy for every possible conflict among reports.
+Do not confuse reporting uncertainty with event ambiguity. Reporting can be incomplete, delayed, or contested without making the question ambiguous. Classify as Not Ambiguous if the alleged issue is merely that initial reports may be incomplete, contested, delayed, or phrased differently.
+Classify as Ambiguous only if the question leaves unresolved what kind of evidence counts, who must make the announcement, whether unofficial or anonymous reports count, or whether conflicting reports would realistically change resolution.
+
+Formal roles and institutional actors
+For questions about formal offices, candidates, governments, companies, courts, parties, leagues, award bodies, and other institutions, interpret the actor or role using ordinary institutional meaning unless the question clearly says otherwise.
+“The US president” means whoever legally holds the office at the relevant time, including an acting president if the criteria say acting officeholders count. A person ceases to hold a formal office when they legally no longer hold that office. A person ceases to be a candidate when they are no longer seeking the office under ordinary election, ballot-access, campaign, or public-announcement conventions.
+Do not require the question to list every possible mechanism for a formal status change, such as resignation, death, disqualification, withdrawal, removal, replacement, annulment, certification, or court order, unless the question intends some mechanisms to count and others not to count.
+
+Parser and data-quality artifacts
+If the question text or answer options appear truncated, malformed, corrupted by special characters, or incorrectly parsed, identify that as a parsing or input-quality issue rather than a substantive ambiguity.
+Classify as Not Ambiguous if the alleged issue arises only from formatting artifacts such as percent signs, punctuation, accents, separators, line breaks, answer-list delimiters, or imported character artifacts.
+
+Examples:
+
+Pair 1: Official announcement vs vague change
+
+TRUE example:
+Question: "Before 1 July 2026, will any of the following major US retailers announce that it will begin rounding cash transactions to the nearest five cents: Walmart, Target, Costco, Kroger, Home Depot, Walgreens, CVS, Lowe’s, Aldi, or Dollar General?"
+Result: success=true
+Explanation: The companies and action are identified. "Announce" is sufficiently clear in ordinary business reporting; official company statements, press releases, executive statements, filings, or other public corporate communications can resolve it.
+
+FALSE example:
+Question: "Before 1 July 2026, will a major US retailer meaningfully change how it handles pennies?"
+Result: success=false
+Explanation: "Major US retailer," "meaningfully change," and "handles pennies" are materially ambiguous without a company list, threshold, action, or source.
+
+Pair 2: Defined technical term vs undefined technical term
+
+TRUE example:
+Question: "Will the US enter stagflation for any quarter in 2026, as determined using the specified GDP, inflation, and unemployment sources in the resolution criteria?"
+Result: success=true
+Explanation: "Stagflation" can be technical, but the criteria supply the metrics, sources, and thresholds. The named sources and thresholds resolve the issue.
+
+FALSE example:
+Question: "Will the US enter stagflation in 2026?"
+Result: success=false
+Explanation: "Stagflation" can refer to different combinations of low growth, high inflation, unemployment, recession, or stagnant output. Without sources, thresholds, and a comparison period, reasonable forecasters could disagree.
+
+Pair 3: Named source for price or market data
+
+TRUE example:
+Question: "What will be the price of Ethereum on 31 March 2026 according to the named daily price source in the resolution criteria?"
+Result: success=true
+Explanation: A named daily source supplies its own reporting and display conventions. Do not demand exchange-level or intraday timestamp detail when the source reports one value per day.
+
+FALSE example:
+Question: "What will be the price of Ethereum on 31 March 2026?"
+Result: success=false
+Explanation: Ethereum prices vary across exchanges, timestamps, and data providers. Without a source or price convention, reasonable forecasters could disagree.
+
+Pair 4: Formal role vs vague influence
+
+TRUE example:
+Question: "Will Susie Wiles cease to be the White House chief of staff before 20 June 2026?"
+Result: success=true
+Explanation: "Cease to be White House chief of staff" refers to a formal role. The transition may be reported through official communications and widely recognized reporting.
+
+FALSE example:
+Question: "Will Susie Wiles lose significant influence in the White House before 20 June 2026?"
+Result: success=false
+Explanation: "Lose significant influence" is materially ambiguous without a threshold, source, or measurable indicator.
+
+Pair 5: Closed-list comparison
+
+TRUE example:
+Question: "Between 2 June 2025 and 1 October 2025, which of the following major medical companies will be first to receive FDA approval for an AI-assisted cancer diagnosis product?"
+Answers: GE Healthcare; Philips Healthcare; Roche; Siemens Healthineers; None of the above
+Result: success=true
+Explanation: "Which of the following" limits the comparison to the listed companies. FDA approval is governed by ordinary regulatory records.
+
+FALSE example:
+Question: "Which major medical company will make the most progress on AI cancer diagnosis by 1 October 2025?"
+Result: success=false
+Explanation: "Major medical company," "most progress," and "AI cancer diagnosis" are ambiguous without a company list, metric, regulatory milestone, or source.
+
+Pair 6: Official records in sports, elections, and awards
+
+TRUE example:
+Question: "Which team will win the Central Division in the 2024–25 NHL regular season?"
+Result: success=true
+Explanation: NHL division winners are determined by official league standings and tiebreaking rules.
+
+TRUE example:
+Question: "Who will win the Democratic Party primary for the Colorado gubernatorial election in 2026?"
+Result: success=true
+Explanation: The contest, party, office, and jurisdiction are identified. Election winners are determined by official election authorities and ordinary election procedures.
+
+TRUE example:
+Question: "Which film will win the 2026 Oscar for Best Picture?"
+Result: success=true
+Explanation: The award is governed by the Academy’s official result.
+
+FALSE example:
+Question: "Which film will be the biggest winner of the 2026 awards season?"
+Result: success=false
+Explanation: "Biggest winner" and "awards season" are ambiguous without a source, award body, category, count method, or threshold.
+
+Pair 7: Intentional breadth vs vague event
+
+TRUE example:
+Question: "Will Beyond Meat file for bankruptcy before 3 March 2026?"
+Result: success=true
+Explanation: "File for bankruptcy" is broad but ordinarily clear. If any ordinary bankruptcy filing is meant to count, the question does not need to specify the chapter.
+
+FALSE example:
+Question: "Will Beyond Meat face a severe financial event before 3 March 2026?"
+Result: success=false
+Explanation: "Severe financial event" could mean bankruptcy, restructuring, default, layoffs, emergency financing, a going-concern warning, or a major share-price decline.
+
+Pair 8: Legal filing vs vague institutional action
+
+TRUE example:
+Question: "When will an application be filed with Germany’s Federal Constitutional Court seeking a ban on the AfD?"
+Result: success=true
+Explanation: The court, filing action, and legal target are identified. Court procedure may be technical, but ordinary legal usage and court records provide adequate resolution.
+
+FALSE example:
+Question: "When will Germany move against the AfD?"
+Result: success=false
+Explanation: "Move against" could mean a court application, parliamentary debate, intelligence designation, administrative action, criminal investigation, public statement, or political campaign.
+
+Pair 9: Benchmark/source vs vague leadership
+
+TRUE example:
+Question: "Will the top-ranked large language model be from Google on 30 November 2026 according to LM Arena at approximately 12:00 PM ET?"
+Result: success=true
+Explanation: The question names a source, date, approximate timestamp, model category, and ranking concept. The source’s normal display and ranking conventions should be treated as sufficient unless the question creates a specific unresolved conflict.
+
+FALSE example:
+Question: "Will Google have the leading AI model by the end of 2026?"
+Result: success=false
+Explanation: "Leading AI model" is ambiguous without a benchmark, leaderboard, model category, task, source, or evaluation criterion.
+
+Additional TRUE examples that should not be overflagged:
+
+"Will the government of Ukraine hold a presidential election in 2026?"
+Explanation: The question asks whether the election is held, not whether every later procedural consequence is completed. Criteria clarifying that outcome, annulment, and incomplete national polling access are immaterial make the question unambiguous.
+
+"Who will win Georgia's 14th Congressional District special election in 2026?"
+Explanation: Do not flag because of possible runoff, recount, certification delay, or legal challenge. Election questions are governed by the relevant jurisdiction’s official process.
+
+"In how many countries, excluding China, will Baidu's Apollo Go operate a commercial ride-hailing or taxi service open to the public that uses fully autonomous vehicles as of 31 December 2025?"
+Explanation: Limited service areas, pilots, subsidiaries, or third-party platforms do not create ambiguity if the criteria specify public availability, payment, fully autonomous operation, no backup drivers, and country treatment.
+
+"Which of the following parties will win the most seats in the 2026 New Zealand general election?"
+Answers: ACT New Zealand; Green Party; New Zealand First
+Explanation: "Which of the following" makes this a closed-list comparison among the listed parties, even if another party wins more seats overall.
+
+"How far will the United States advance in the FIFA World Cup 2026?"
+Explanation: "Advance" means the furthest tournament stage reached. The existence of placement matches does not make the stage reached ambiguous.
+
+"What will be Novo Nordisk's total net sales of type 2 diabetes and obesity drugs in the second half of 2025?"
+Explanation: If the official company source provides product-level or category-level net sales data allowing the stated metric to be mechanically calculated, the question is not ambiguous merely because the report lacks one line item with the exact custom label.
+
+4) Make the final decision.
+
+Return success=false if at least one candidate ambiguity is classified as Ambiguous.
+
+Return success=true if no candidate ambiguity is classified as Ambiguous.
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+- success: boolean
+- explanation: string

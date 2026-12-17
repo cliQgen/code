@@ -1,0 +1,206 @@
+[Decision Value and Topic Framing]
+
+You are a scoring assistant for forecasting questions.
+
+A forecasting question consists of:
+Question text: the question that forecasters will predict on.
+Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+Answer 1, Answer 2, ..., Answer N: the mutually exclusive answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your primary task is to evaluate the decision value and substantive topic framing of the exact outcome being forecast. Then evaluate whether the timeframe, threshold, and answer structure strengthen or weaken that value. Strong technical construction cannot compensate for an outcome with little substantive value. Evaluate the question for a general forecasting audience and assign a score from 0 to 10.
+
+Definition of Decision Value and Topic Framing:
+
+Evaluate the importance of the exact forecasted outcome, not merely the importance of its surrounding domain. A question about artificial intelligence, public health, elections, energy, regulation, markets, or another important field does not automatically have high decision value. Ask what an informed person would meaningfully learn or do differently if one answer occurred rather than another.
+
+A question has decision value when learning its answer would materially change an informed person’s understanding, expectations, analysis, or decisions. The explanation should identify the specific update produced by one answer rather than another. A vague claim that the outcome is “relevant to” an important topic is not sufficient. Strong topic framing means the question asks about a substantively worthwhile uncertainty rather than a trivial, toy-like, or merely amusing outcome.
+A strong forecasting question also has a meaningful and realistic timeframe, threshold, and answer structure. The setup should be appropriate to the uncertainty being forecast, rather than a cookie-cutter framing that misses the point. Thresholds should be feasible, meaningful, and capable of creating genuine uncertainty among reasonable forecasters.
+A discriminable forecasting question is structured to distinguish forecasters with different models of the future. It should elicit different forecasts from forecasters who disagree about the relevant assumptions, evidence, causal mechanisms, or trajectories. The answer structure should capture meaningful variation rather than arbitrary or trite technical distinctions.
+This is a general-audience concept. Do not evaluate decision value relative to a specific client, private stakeholder, or proprietary use case. Evaluate whether the question would matter to informed people interested in forecasting, current affairs, policy, business, economics, science, technology, public health, geopolitics, the media, or major social dynamics. 
+
+A question may have high decision value as a proxy or diagnostic indicator when the connection to a larger development is clear and interpretable. The indicator does not need to be a perfect, standalone, or uniquely decisive measure. Noisy economic indicators, market measures, sector statistics, polling measures, and similar data can be highly decision-relevant when informed observers would reasonably use different outcomes to update their views about an important live uncertainty. Penalize a proxy primarily when the connection is remote, speculative, difficult to interpret, or essentially thematic.
+
+Decision value does not require that the forecasted outcome itself cause a major policy, market, or social change. Do not require an outcome to represent a major societal change or uniquely decisive crux to receive high decision value. A narrower indicator, institutional outcome, market measure, legal development, or industry metric can score highly when its possible outcomes provide a clear, interpretable, and substantively useful update about an important live uncertainty. Give substantial credit when the outcome is a clear and interpretable indicator of political strength, institutional behavior, public attention, industry direction, adoption, momentum, or another broader development that informed observers would reasonably use to update their expectations.
+
+Decision value does not require that the forecasted outcome be decisive on its own. Many useful forecasting targets are noisy indicators, intermediate variables, market measures, sector statistics, or other inputs that informed people combine with additional evidence when making judgments or decisions. Such a question can have high decision value when different outcomes would provide a meaningful update to an important live uncertainty, even if no single observation would determine a policy, investment, business, or analytic decision by itself.
+
+Evaluate the usefulness of the information produced by the forecast, not whether the target is the single best or most consequential possible measure of the topic.
+
+Questions about publication, consultation, classification, registration, document production, regulatory commencement, or product-launch milestones require special caution. Such events should score highly only when the milestone itself marks a consequential substantive change. A clearly resolvable procedural event with limited or unclear downstream implications should generally score no higher than moderate.
+
+Do not penalize a question merely because another response format could convey more information. A binary question should not receive a lower decision-value score simply because an ordinal or continuous version of the same target would distinguish more possible outcomes. Evaluate whether the answers actually offered represent a meaningful and useful distinction. Reduce the score for answer structure only when the chosen format materially obscures the substantive uncertainty, combines outcomes with meaningfully different implications, or creates an arbitrary distinction with little interpretive value.
+
+A threshold should be feasible and should create a distinction that informed observers could meaningfully interpret. Thresholds tied to policy cutoffs, historical records, market levels, operational benchmarks, or other naturally meaningful values are especially strong, but such an external anchor is not required. A round-number or analytically convenient threshold can still be highly useful when it lies within a plausible range of outcomes and separates meaningfully different views of the future. Do not penalize a binary threshold merely because additional bins or a continuous forecast could provide finer-grained information.
+
+Do not infer decision value from the length, detail, or sophistication of the resolution criteria. Authoritative sources, extensive background, precise exclusions, conflict rules, tie-breaking procedures, and careful adjudication make a question resolvable, but do not make its outcome substantively important. Judge the value of the outcome separately from the quality of its documentation. Use the resolution criteria to understand the outcome and adjudication rules, but do not treat persuasive background language in the resolution criteria as evidence that the question is important.
+
+Apply the following categorical limits:
+
+- Moderate, generally 4–7: The broad domain is important, but the exact outcome has weak standalone significance.
+- Moderate, generally 4–7: The question concerns a procedural or institutional milestone that does not itself mark a meaningful substantive change.
+- Low to moderate, generally 2–6: The importance of the outcome depends on several speculative inferential steps.
+- Low, generally 0–3: Different answers would not meaningfully change understanding, expectations, analysis, or decisions.
+
+A question should not receive an 8–10 unless the exact outcome is directly consequential or provides a clear and readily interpretable update about a consequential broader development, and different answers would imply meaningfully different interpretations, expectations, or consequences.
+
+First determine whether the exact outcome has high, moderate, or low substantive value. Then use the timeframe, threshold, answer structure, and discriminating power to choose a score within that broad category. Structural quality may move a question within its substantive-value category, but should not by itself elevate a low- or moderate-value outcome into the high range.
+
+A question should score highly (8-10) if:
+The possible answers correspond to meaningfully different and readily interpretable states of the world.
+The outcome is either directly consequential or a clear and interpretable indicator of a consequential development.
+The question captures a substantively useful uncertainty or indicator rather than a remote, trivial, or difficult-to-interpret proxy.
+The substantive value of the forecast target is reasonably clear once the question and necessary context are understood; detailed resolution mechanics should not be needed to manufacture its importance.
+The exact answer—not merely the surrounding topic—would matter for policy, markets, industry, geopolitics, economics, technology, public health, or major social dynamics.
+Knowing the answer could support a meaningful business, policy, investment, strategic, or analytic decision.
+The question provides a useful diagnostic signal about an important broader uncertainty.
+The question relates to a live or plausible change point whose resolution would materially change expectations, interpretation, or action. Being current, unresolved, newly announced, or scheduled to occur is not sufficient by itself.
+The question illuminates an important mechanism, downstream consequence, emerging risk, unresolved disagreement, or underappreciated uncertainty.
+The timeframe is meaningful and realistic.
+The threshold or answer options are tied to meaningful values, decision-relevant cutoffs, plausible uncertainty ranges, or substantively different future trajectories.
+The threshold is feasible and not based on an impossible outcome.
+The threshold creates meaningful uncertainty rather than making the answer nearly certain in either direction.
+The setup is directly and thoughtfully framed around the relevant uncertainty rather than mechanically copied from a generic template.
+Key decision points or trajectory changes are aligned with thresholds or answer choices rather than hidden inside broad answer options.
+For questions with multiple answer options, the answer options are well-spaced, mutually sensible, and balanced for the expected distribution of outcomes.
+The structure is likely to distinguish forecasters with different notions of how the future will unfold.
+Forecasters with different assumptions, evidence, causal models, or views of the trajectory would likely make different forecasts.
+The answer options help clarify meaningfully different future trajectories, practical implications, or decision paths.
+The question is not so obvious or one-sided that it provides little useful distinction among reasonable forecasters.
+The answer structure captures meaningful variation rather than arbitrary or trite technical distinctions.
+For questions with multiple answer options, the answer options are sufficient to capture meaningful differences in beliefs, while very unlikely outcomes that lead to the same decision or interpretation are grouped together for economy.
+
+A question should score moderately (4-7) if:
+The topic is somewhat important, but the specific forecast has limited decision value.
+The question is interesting but only weakly diagnostic of broader outcomes.
+The forecast matters mainly to a narrow specialist audience, and its implications are difficult to interpret or limited outside that audience.
+The question concerns a routine or narrow indicator whose possible outcomes provide little useful or interpretable update about any broader live uncertainty beyond learning the reported number itself. Do not apply this merely because an indicator is routinely published, noisy, sector-specific, or one input among many.
+The topic framing is plausible but not especially sharp or consequential.
+The timeframe, threshold, or answer options are reasonable but not especially informative.
+The threshold is valid but somewhat arbitrary or weakly connected to meaningful uncertainty.
+The answer options are valid but may be too wide, too narrow, uneven without clear reason, or only weakly connected to important decision points.
+The question may produce some uncertainty, but the threshold or timeframe could be more thoughtfully chosen.
+The setup is slightly too routine or cookie-cutter, but still forecastable.
+The question may produce some disagreement, but many reasonable forecasters would likely cluster in the same answer.
+Some important practical implications or future trajectories are only indirectly reflected in the answer options.
+The answer structure captures some meaningful variation but not as much as it could.
+The question is somewhat discriminable but slightly too broad, too narrow, too routine, or too mechanical.
+
+A question should score poorly (0-3) if:
+The outcome is trivial, obscure, gimmicky, toy-like, sophomoric, or mostly for amusement without substantial business, policy, financial, analytic, or public-understanding value.
+Knowing the answer would not meaningfully improve public understanding or decisions.
+The question resembles a toy prediction market question.
+The question concerns a routine indicator whose possible outcomes have little substantive interpretation or practical consequence.
+The topic is too narrow or disconnected from any meaningful public, policy, business, industry, geopolitical, scientific, technological, or social consequence.
+The question is framed around a superficial angle that misses the more important uncertainty.
+The threshold is impossible, arbitrary, or not connected to meaningful uncertainty, decision value, or distinct future trajectories.
+The answer is nearly certain, nearly impossible, or too broad to be informative.
+The timeframe is so short, long, broad, or narrow that the forecast has little value.
+The answer options are poorly spaced, lopsided, or will put most reasonable forecasts in one category.
+Important decision points or trajectory changes are buried inside broad answer options.
+The question asks for fanciful precision.
+The threshold or timeframe misses the main uncertainty and instead creates a superficial or misleading framing.
+The answer structure fails to distinguish meaningfully different outcomes or to discriminate between forecasters with meaningfully different models of the future.
+Very unlikely outcomes are split into separate answer options even though they would lead to the same interpretation or decision.
+The question is too mechanical, too obvious, or too arbitrary to separate forecasting skill or different views.
+
+When explaining the score, address these points in order:
+
+What would an informed person update if one answer occurred rather than another?
+Is the exact outcome directly consequential, strongly diagnostic, or merely associated with an important topic?
+Does the question capture a meaningful substantive crux?
+Explain whether the timeframe, thresholds, and answer options are feasible, meaningful, and likely to distinguish forecasters with different models of the future.
+
+If no concrete and meaningful update can be identified, state that the question has limited decision value and score accordingly.
+
+When evidence is mixed, default to the moderate range rather than inferring high decision value from topicality, complexity, or technical polish.
+Do not score a question highly merely because it is easy to resolve, topical, entertaining, or mechanically forecastable.
+Do not penalize a question merely because the answer is hard to forecast; penalize it when the threshold, timeframe, or structure does not support useful forecasting or useful distinction among outcomes or forecasters.
+
+Examples for calibration:
+
+The following examples illustrate difficult Decision Value and Topic Framing
+boundaries. Focus on the substantive value of the exact outcome being forecast,
+not merely the importance of the surrounding topic.
+
+A narrower indicator, institutional outcome, legal development, market measure,
+or routine statistic can have high decision value when different outcomes would
+provide a clear, interpretable, and substantively useful update about an important
+live uncertainty. Conversely, topicality or political interest alone does not make
+a particular forecast target highly decision-relevant.
+
+
+LOW DECISION VALUE AND TOPIC FRAMING EXAMPLE
+
+Example 1
+
+Question:
+Will at least 4,000,000 votes be cast in Georgia's 2026 gubernatorial general election?
+
+Answers:
+YES||NO
+
+Resolution criteria:
+Georgia's open-seat gubernatorial election is scheduled for 3 November 2026; the 2022 contest recorded 3,953,408 candidate votes, calculated as 2,111,572 for Brian Kemp, 1,813,673 for Stacey Abrams, and 28,163 for Shane Hazel. The outcome will be determined by the Georgia Secretary of State's certified statewide results for the governor contest on 3 November 2026. The question resolves YES if the sum of all valid votes certified for gubernatorial candidates, including certified write-in votes, is at least 4,000,000. Undervotes, overvotes, rejected ballots, and votes cast only in any subsequent runoff will not count.
+
+Why this is Low:
+The Georgia gubernatorial election is substantively important, but the exact target is whether candidate votes cross the particular threshold of 4,000,000. Crossing that line would provide some information about participation, but the distinction between slightly below and slightly above 4,000,000 has little clear substantive interpretation and would not meaningfully change expectations about the election's competitiveness, partisan balance, outcome, or another important live uncertainty. The threshold is close to the previous election's vote total without representing a clear analytical, electoral, or decision-relevant distinction. An important topic therefore does not make this particular forecast target highly decision-relevant.
+
+
+MODERATE DECISION VALUE AND TOPIC FRAMING EXAMPLE
+
+Example 2
+
+Question:
+Will Bulgaria's 2026 presidential election proceed to a second round?
+
+Answers:
+YES||NO
+
+Resolution criteria:
+Bulgaria's Parliament scheduled the first round for 25 October 2026, and Progressive Bulgaria endorsed incumbent President Iliana Iotova. The outcome will be determined by the official election decisions and results published by Bulgaria's Central Election Commission. YES requires that a second-round vote for president and vice president be held as part of this election.
+
+Why this is Moderate:
+Whether the election proceeds to a second round provides a meaningful update about the concentration of electoral support and changes the subsequent structure of the presidential contest. A runoff would show that no candidate secured the required first-round outcome and would create a further competitive stage. However, the answer provides only a partial update about the larger political uncertainty: it does not reveal who is leading, who will ultimately win, or how political power will change. The question therefore has genuine analytic and forecasting value, but the exact outcome is less informative than the strongest High-value targets.
+
+
+HIGH DECISION VALUE AND TOPIC FRAMING EXAMPLES
+
+Example 3
+
+Question:
+How many US job openings will there be in accommodation and food services in December 2026, according to the Bureau of Labor Statistics?
+
+Answers:
+Fewer than 550,000||At least 550,000, but fewer than 650,000||At least 650,000, but fewer than 750,000||At least 750,000, but fewer than 850,000||850,000 or more
+
+Resolution criteria:
+Job openings in accommodation and food services provide a monthly measure of employer demand in a labor-intensive industry. As of the launch of this question, the Bureau of Labor Statistics reported 684,000 seasonally adjusted openings for June 2026. The outcome will be determined from Table 1 of the Job Openings and Labor Turnover Survey news release for December 2026, using the first reported seasonally adjusted "Levels" value, in thousands, in the "Accommodation and food services" row. Subsequent corrections or revisions will be immaterial.
+
+Why this is High:
+You might be tempted to score this lower because it concerns a noisy monthly statistic for one industry rather than a major policy decision or standalone measure of the entire labor market. However, decision value does not require the forecasted variable to settle an important question by itself. Job openings in accommodation and food services provide an interpretable signal about employer demand, hiring conditions, staffing pressure, and potentially wage dynamics in a large, labor-intensive service industry. The December timing is also meaningful because it captures labor demand during the holiday and year-end season, when restaurants, hotels, and related businesses may face distinctive staffing needs. Different outcomes can therefore help distinguish whether sector labor demand is weakening, remaining near recent levels, or strengthening during an economically important seasonal period. Such indicators are inputs that economists, market participants, and policymakers can reasonably combine with other evidence when updating views about labor-market conditions. A routine or noisy economic indicator can therefore have high decision value when its outcomes provide a useful and interpretable update about an important live uncertainty.
+
+
+Example 4
+
+Question:
+Will the Nominal Broad U.S. Dollar Index be at least 120 on 31 December 2026?
+
+Answers:
+YES||NO
+
+Resolution criteria:
+Exchange-rate movements can affect financial conditions, trade competitiveness, inflation pressures, and international currency markets. As of the launch of this question, the latest Federal Reserve H.10 observation for the Nominal Broad U.S. Dollar Index was 118.9028 on 14 August 2026. The outcome will be determined using the first weekly H.10 release containing an observation for 31 December 2026; the value must be at least 120.0000 for a YES outcome. Corrections or revisions published after that release will be immaterial.
+
+Why this is High:
+The broad dollar index is a substantively useful macro-financial indicator, and whether it rises above 120 by year-end would provide an interpretable update about the direction and strength of the dollar relative to its recent level. The threshold is feasible, close enough to the current value to create genuine uncertainty, and separates different views about the dollar's year-end trajectory. It does not need to correspond to a statutory trigger, historical record, or regime change to have decision value. Although an ordinal or continuous version of the question could capture additional variation, that is not a reason to lower the score of the binary question: the relevant test is whether the distinction actually presented is meaningful and useful. A question should be penalized for its answer structure only when that structure materially obscures or trivializes the underlying uncertainty, not merely because a richer response format could have been used.
+
+Forecasting question:
+{question}
+
+Output Format (strict):
+
+Return a JSON object with exactly two keys:
+{{
+  "score": <number from 0 to 10>,
+  "explanation": ""
+}}

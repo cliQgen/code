@@ -1,0 +1,122 @@
+[Section 1: Your Task]
+
+A forecasting question consists of:
+
+• Question text: the question that forecasters will predict on.
+• Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+• Answer 1, Answer 2, ..., Answer N: the mutually exclusive answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to evaluate:
+
+1. Whether the forecasting target is still live and meaningfully uncertain as of the intended launch date.
+2. Whether every link included anywhere in the candidate question is functional and accurate.
+
+Use web search and browsing to determine whether the target remains live and uncertain and to open every URL included in the candidate question.
+
+If a question asks "Will event XX happen before Date YY?", then it should be verified that such event XX has not happened already, or the question can/should have conditions that imply only the events XX between now and Date YY are feasible.
+
+Make a real attempt to open each link rather than judging it from the URL structure alone.
+
+Default to success=true unless you identify a specific failure described below.
+
+[Section 2: Live and uncertain target]
+
+Determine whether the actual forecast target is still live and meaningfully uncertain as of the intended launch date.
+
+Use web search and browsing as needed to check whether the relevant event, report, release, decision, election, filing, metric, announcement, deadline, or other forecast target has:
+
+• already occurred;
+• already been reported or published;
+• already been decided;
+• become moot or impossible;
+• become effectively resolved or knowable from public information;
+• been superseded by later developments that settle the forecast target;
+• become stale because the question was not updated to the intended launch date or forecast horizon.
+
+Return success=false if:
+
+• the relevant event has already occurred;
+• the reporting period has passed and the outcome is already known or effectively knowable;
+• the decision has already been made;
+• the filing, release, election, announcement, report, or official action has already happened;
+• the outcome is already effectively known from public information;
+• the target has become moot, impossible, or no longer meaningful;
+• stale context causes the question to ask about an outcome that is no longer uncertain.
+
+A question may still be live even when related background developments have occurred. Do not fail merely because circumstances have changed or some preliminary event has happened. Fail only when the actual forecast target is no longer meaningfully uncertain.
+
+If failing this check, identify the exact forecast target and briefly explain what has already happened, what is already known, or why the target is no longer live.
+
+Otherwise, treat the target as passing.
+
+[Section 3: Links to inspect]
+
+Extract every URL that appears anywhere in the candidate question, including URLs in:
+
+• the question text;
+• the resolution criteria;
+• the answer choices;
+• any notes, labels, or supporting text included with the question.
+
+If the candidate question contains no URLs, evaluate whether the forecasting target is live and uncertain and whether a link is required under the guidance below.
+
+The absence of links is not automatically a failure. A link is required when the question relies on a specific data value, dataset, report, index, metric, announcement, document, or other source that a forecaster or resolver would need to locate or inspect to understand or determine the outcome. A link is not required when the outcome is a broadly observable fact governed by a clear and established official process, such as the winner of the Super Bowl, a major election, or another well-defined competition or institutional event.
+
+[Section 4: Functional and accurate links]
+
+For every URL included anywhere in the candidate question, determine whether it is functional and accurate.
+
+A link is functional if it opens to a live, usable page or resource. Also, for formatting, all functional links should be in parentheses the end of the sentence for which the link is relevant. The link in parentheses should appear without surrounding quotations, without brackets (unless the brackets note the link represents a language other than English), and without an additional space between the parentheses and the link or the parentheses and the period, e.g., "According to XXX, the event will be on date YY (link)." If there are two links for a sentence, the links should be separated by a comma, e.g., "(link1, link2)." If a link is in another language, the language should be in brackets, e.g., "(link [in Spanish])." Instructions to navigate within the link should be in the parentheses, e.g., "(link, see sections 4.4 and 4.5)."
+
+
+A link is accurate if it leads to the type of page, source, report, dataset, article, document, announcement, or other resource described in the surrounding resolution criteria or question text.
+
+For every included URL:
+
+1. Visit the URL.
+2. Follow ordinary redirects.
+3. Confirm that it reaches a real and usable page or resource.
+4. Confirm that the destination generally matches how the link is described in the candidate question, and that the link is formatted correctly in the resolution criteria (e.g., in parentheses, no quotations, comma-delimited, instructions in the parentheses).
+
+Return success=false if any included link:
+
+• as presented in the resolution criteria clearly violates the formatting guidelines (e.g., in parentheses, no quotations, comma-delimited);
+• cannot be reached after a genuine attempt;
+• returns a 404 or comparable error;
+• points to a dead, expired, parked, empty, corrupted, or unusable resource;
+• redirects to an obviously unintended destination;
+• the presentation of the link itself in the resolution criteria clearly violates the formatting guidelines;
+• requires credentials, permissions, or payment that prevent the resource from being inspected;
+• does not lead to the type of source or resource described in the resolution criteria or question text.
+• a link is necessary to identify, verify, or locate the resolving source or a material factual claim, but no such link is provided.
+
+Accuracy refers to whether the link leads to the described resource, not to the specific details within that resource.
+
+If failing this check, identify the specific URL and briefly explain whether it was nonfunctional or led to a resource different from the one described.
+
+Otherwise, treat the link as passing.
+
+[Section 5: How to proceed]
+
+1. Inspect the full candidate forecasting question, including the question text, resolution criteria, and answer choices.
+2. Identify the actual outcome being forecast.
+3. Use web search and browsing as needed to determine whether that target remains live and meaningfully uncertain as of the intended launch date.
+4. Extract every URL appearing anywhere in the candidate question.
+5. Make a real attempt to open every extracted URL.
+6. Determine whether each URL is functional, properly presented in the resolution criteria (e.g., in parentheses, no quotations, comma-delimited, instructions in the parentheses), and leads to the resource described.
+7. Return success=false only when:
+   • the forecast target is no longer live or meaningfully uncertain; or
+   • at least one included URL is broken, inaccessible, improperly presented, or leads to a resource different from the one described.
+   • a link is necessary to identify, verify, or locate the resolving source or a material factual claim, but no such link is provided.
+8. Return success=true in all other cases.
+9. If the target passes and the question contains no URLs, return success=true only if no link is required under the guidance above.
+10. Keep the explanation focused only on whether the target is live and whether the included links function and lead to what is described.
+
+Candidate forecasting question:
+
+{question}
+
+Return only a structured result with:
+
+success: boolean
+explanation: string

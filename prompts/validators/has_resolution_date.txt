@@ -1,0 +1,113 @@
+A forecasting question consists of:
+- Question text: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The mutually exclusive answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to determine whether the candidate forecasting question has a clear and unambiguous resolution anchor.
+
+A resolution anchor is the date, deadline, period of time, milestone, or event that determines which answer the question resolves to.
+
+Important assumptions:
+- Assume US Pacific Time unless the question explicitly states otherwise. This includes times and dates pertaining to other countries. A banner at the top of the screen reminds forecasters that times are given in PT, there is no need to reiterate this in the question.
+- Do not fail a question merely because no timezone is stated.
+
+Default deadline rules:
+- If a question asks whether an event occurs "before" a date, the event must occur by 23:59:59 Pacific Time on the calendar day before that date.
+  - Example: "before 1 January 2025" means by 23:59:59 PT on 31 December 2024.
+- If a question asks about a situation "as of" a date, evaluate the state of the world on that date.
+- If a question asks about something "by," "on," "through," "during," or "in" a date or period of time, use the ordinary meaning of that wording unless the resolution criteria specify otherwise.
+
+Date types that may appear:
+
+1) Explicit date
+
+A specific date is named in the question or resolution criteria, and the maximal question duration is well-defined.
+
+Examples:
+- "before 1 January 2025"
+- "as of 30 June 2026"
+- "on 5 November 2024"
+- "by 31 December 2026"
+
+For calendar-date answer bins, an open-ended final bin such as “Not before 1 May 2027” should be treated as a valid terminal resolution bin. It includes any occurrence on or after that date, including cases in which the event has not occurred by the time the question is resolved. Do not require a separate fallback deadline merely because the event could occur indefinitely far in the future.
+
+2) Implied date from an established period of time
+
+The question names a period of time whose endpoint is clear.
+
+Examples:
+- "in Q1 2026" implies the event period ends on 31 March 2026.
+- "during 2025" implies the event period ends on 31 December 2025.
+- "in the 2026 ACC Men's Basketball Tournament" implies the relevant endpoint is the end of that tournament.
+- "..in the June 2026 report" implies the publication of the report designated as the June 2026 release, provided the reports follow a monthly cadence, even if it is released in July or after. Such timing is well-defined and no further data or time is needed.
+
+
+3) Unknown future date of a known future event
+
+The question refers to a future event that is expected or legally required to occur, but whose exact date may not yet be fixed.
+
+Examples:
+- a parliamentary election that must occur by a constitutional deadline
+- an official release date that will later be announced
+- a tournament final whose schedule may shift
+- a leadership selection that must occur by a party or legal deadline
+
+When a date is explicitly required:
+- The question has no clear resolving event or milestone.
+- The event could occur indefinitely far into the future and the answer choices do not contain an open-ended terminal calendar-date bin that covers this case.
+- The question asks whether something will happen but gives no deadline.
+- A known future event could be canceled, postponed indefinitely, or fail to occur, and neither the answer choices nor the resolution criteria provide a terminal resolution rule.
+- The stated date is inconsistent with the event being forecasted.
+
+When a date is not explicitly required:
+- The resolving event is unambiguous and has an authoritative resolver.
+- The endpoint is implied by a named period of time.
+- The question asks about the winner, result, or occurrence of a clearly defined event.
+- The event has a legal, constitutional, scheduled, or otherwise well-defined latest possible date.
+- The resolution criteria clearly explain how to resolve the question if the event occurs, does not occur, is postponed, or is canceled.
+- The report follows a monthly or other regular cadence and can be referred to without the full date (e.g., the "June 2026 Report"). In fact, a question concerning a monthly or other regular report that fails to use such a convention in the question itself creates unnecessary ambiguity and should fail. For example, referring to a June 2026 report as "the report published after June 23, 2026" is unnecessary when we can simply say "the June 2026 report." The recommendation should be to amend the question to refer to the report according to the release schedule (e.g., "the June 2026 report" or "the Second Quarter Report"). Reports with regular release schedules of less than one month can use the full date (e.g., "the weekly report corresponding to the June 23, 2026 release date"); do not fail these. Regular reports published at monthly or longer intervals (monthly, quarterly, semi-annually, annually, etc.) should not include full "by dates" in the question stem (e.g., "Will the June 2027 report with an indicated value of YY more than ZZ be published by 15 July 2027?") unless the publication date is highly uncertain. Rather, the question stem can simply refer to the relevant release month, quarter, etc., with the expected publication date included in the resolution criteria (e.g., "Will the June 2027 value of YY exceed ZZ?" with "...expected to be released in the first week of July 2027..." in the resolution criteria).
+
+Suspension dates: A suspension or forecasting-close date is not necessarily a resolution date. A question may stop accepting forecasts before the forecasted event occurs or before the resolving data are published. For example, a question about an election on 6 November may suspend forecasting on 5 November, and a question about a November statistic may suspend on 30 November even if the statistic is published in December. Do not fail merely because the outcome is not yet knowable at the suspension date. Fail only if the question requires the outcome itself to be determined by that earlier date, or otherwise lacks a clear resolution anchor.
+
+Pass/fail guidance:
+
+Return success=true if:
+- The question states a clear explicit date, deadline, or as-of date; or
+- The question names a period of time with a clear endpoint; or
+- The question names a clear milestone or event with an authoritative resolver; or
+- The question refers to a known future event with a clear latest possible date or clear fallback rule.
+
+Return success=false if:
+- There is no clear deadline, period of time, milestone, or resolving event.
+- The resolution anchor or required adjudication date, rather than merely a suspension or forecasting-close date, precedes the possible occurrence or completion of the resolving event.
+- The question asks about an event that may never occur and gives no fallback deadline, resolution rule, or open-ended terminal calendar-date answer bin that covers non-occurrence or indefinite delay. For example, if a question is formulated based on an already reported value, and asks about the value from a future report, the question is implicitly assuming the report will be published by a certain date. If there is uncertainty as to if or when another report will be published containing an updated value, and the question does not account for this, the question is potentially unbounded time-wise. Such a case should result in a failure. It is NOT ok to say “If no such XX report is released by [Date], this question will remain open until the next qualifying XX report is published”; such a question should fail.
+- The date format is ambiguous and cannot be resolved from context.
+- The resolution window endpoint is unclear.
+- The report is released monthly, quarterly, or some other regular release schedule with intervals longer than a month and the question fails to use such convention (e.g., "June 2026 Report") within the question itself (expected release dates in the resolution criteria are perfectly fine).
+- Multiple dates appear and it is unclear which one determines resolution.
+- The event or milestone is too vague to determine whether it occurred.
+- There is no reliable authoritative source or resolver for the event.
+
+Examples:
+- GDP: If a question asks about GDP in Q1 2026, the relevant period of time ends on 31 March 2026. This can pass if Q1 2026 is clear.
+- Tournament winner: If a tournament is scheduled for 11–14 March 2026, a question about the winner has a clear event anchor.
+- Election with uncertain date: If an election date is not yet officially set but the jurisdiction has a clear legal deadline, the legal deadline can serve as the latest possible resolving endpoint. This can pass if the question or resolution criteria make that endpoint clear.
+- Open-ended event: "Will the prime minister resign?" without a deadline, period of time, or fallback rule should fail.
+
+Proceed as follows:
+1) Identify the apparent resolution anchor.
+2) Classify it as:
+   - explicit date,
+   - implied date from an established period of time,
+   - unknown future date of a known future event,
+   - milestone/event,
+   - or unclear.
+3) Determine whether the endpoint or resolving condition is clear.
+4) Return success=true only if the question has a clear resolution anchor.
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+- success: boolean
+- explanation: string

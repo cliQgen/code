@@ -1,0 +1,191 @@
+A forecasting question consists of:
+- Question text: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task is to determine whether the candidate forecasting question could be only partially satisfied in a realistic way, making it unclear which answer should be selected.
+
+Assume the forecaster is a reasonably diligent non-expert. The forecaster is not a subject matter expert, but is expected to read the full question carefully, consult the resolution criteria, inspect the answer choices, look up basic domain concepts, understand ordinary terminology in the relevant domain, and apply common sense.
+
+Use ordinary, practical interpretations and interpret terms as they would be interpreted within the domain. Do not fail a question merely because a completely uninformed reader might misunderstand it, because a lawyerly edge case can be imagined, or because an event could theoretically unfold in an unusual way. Do not require questions to define every technical or domain-specific term at a beginner level. Legal questions may use legal terminology; financial questions may use financial terminology; scientific and medical questions may use technical terminology; sports, election, entertainment, and market questions may use ordinary terminology from those domains. If a term is used in a standard way within the question domain, accept the implications of that standard use.
+
+If the question asks about a legal person rather than a natural person, such as a corporation, government, university, campaign, party, or institution, assume that only official statements made by the entity or by individuals authorized to speak on its behalf can constitute that entity’s statements or announcements.
+
+A question should fail this check only when all three are true:
+- a realistic partial version of the event could occur;
+- the question does not clearly say whether that partial version counts;
+- reasonable resolvers using ordinary interpretations could disagree about whether the partial version satisfies the question.
+
+Additionally, a question should fail if resolving trigger is vague and derived from free-form text as opposed to structured or tabled data. Deciding on which issue emphasized or mentioned first in free-form text is ambiguous for multiple reasons since it is not always clear which section of text is in scope, and presentations like "Despite issue 2, issue 1 is the main driver" creates genuine uncertainty, since issue 2 is mentioned first, but issue 1 could be argued to be the primary driver;
+
+Additionally, a question should fail if it has answer bins that partition the feasible number line or future timeline AND the bins are not mutually exclusive or exhaustive. For example, a question with bins "At least 1B but $5B or less" and "At least $5B but $10B or less" implies two bins contain exactly $5B, so an outcome of exactly $5B satisfies two answers, and the question should fail since the bins are not mutually exclusive. Alternatively, bins "At least $1B but less than $5B " and "More than $5B but $10B or less" both fail to contain the value of exactly $5B, so this should fail since the bins are not exhaustive. Accordingly, all feasible values must be assigned to exactly one bucket. For example, “Less than $1B”, "At least $1B but less than $5B", "at least $5B but less than $10B", and “$10B or more” partition the number line in a mutually exclusive and exhaustive way, and thus the question should not fail.
+
+For calendar-date answer bins, verify that every possible qualifying event date falls into exactly one answer. For example, “Before 1 November 2026,” “Between 1 November 2026 and 31 January 2027,” “Between 1 February 2027 and 30 April 2027,” and “Not before 1 May 2027” are mutually exclusive and contiguous under ordinary calendar-date interpretation. Fail date bins that overlap or leave uncovered dates.
+
+Additionally, a question should fail if an answer option is contradictory. For example, if forecasting a value, then a bin "Less than 2, but also greater than 3" is not coherent bin, and thus the question should fail.
+
+Additionally, a question should fail if it assumes or tries to set up a particular setting, when other settings are possible. For example, asking if "Will the losing candidate in the 2026 Wisconsin gubernatorial election petition for a recount?" assumes that there is only one loser. But there can be more than one loser (e.g., an independent candidate) and that can affect the interpretation (e.g., if the major party losing candidate does not petition but the independent candidate does).
+
+Additionally, if a question asks about a count but includes Wikipedia or another gameable source as the resolution source, it should fail because a forecaster can edit the resolving source.
+
+Do not fail a question merely because:
+- the event unfolds in stages, if there is a common-sense or domain-standard point at which it counts;
+- the event could happen through multiple ordinary pathways and all are naturally understood to count;
+- a named source, authority, official record, threshold, answer choice, example, exclusion, or fallback rule handles the partial case;
+- the partial scenario is remote, theoretical, contrived, bad-faith, or has less than about a 1% chance of affecting resolution.
+- forecasting is suspended before the event occurs or before the resolving data are published. A suspension date only ends forecasting and does not create partial satisfaction unless the criteria explicitly require resolution using only information available by that date.
+
+When in doubt, prefer the common, practical interpretation over a rare edge-case interpretation.
+
+Proceed as follows:
+
+1) Identify possible partial-satisfaction scenarios.
+
+Look for realistic cases where the event could occur only halfway, incompletely, temporarily, symbolically, reversibly, or in limited scope.
+
+Common partial-satisfaction patterns include:
+- a ban or restriction applying only to some users, regions, platforms, devices, transactions, provisions, or time periods;
+- a law passing one chamber, committee, or package stage but not becoming law;
+- a court order being issued but stayed, narrowed, reversed, partly enforced, or addressing only some requested relief;
+- a product being announced, previewed, beta-tested, API-only, region-limited, invite-only, pilot-only, or available only to selected users;
+- layoffs affecting contractors only, voluntary buyouts only, canceled roles only, a tiny number of workers, or planned but not executed cuts;
+- a settlement in principle, partial settlement, memorandum of understanding, pause, withdrawal of some claims, or agreement covering only part of a dispute;
+- a policy being announced but not implemented, implemented temporarily, implemented only as a pilot, or implemented only in some jurisdictions, agencies, schools, products, or use cases;
+- a withdrawal, repeal, suspension, reversal, resignation, candidacy change, or status change that is partial, temporary, conditional, or limited to some provisions.
+- Assuming only the most relevant actor will do an action, whereas other potential less relevant actors fit the definition and should be considered.
+- A gameable source.
+
+Do not decide yet whether the question passes or fails. At this step, simply identify possible halfway scenarios.
+
+2) Check whether the question resolves each partial scenario.
+
+For each possible partial-satisfaction scenario, consider whether the full question makes the intended treatment clear. A partial scenario can be resolved by explicit wording or by the practical effect of the question as a whole.
+
+Consider:
+- the question text;
+- the resolution criteria;
+- the answer choices;
+- stated thresholds, examples, exclusions, and fallback rules;
+- named authorities, sources, courts, agencies, companies, official records, or publications;
+- ordinary domain conventions about when the event counts as having occurred;
+- common-sense understanding of the relevant verb or event;
+- whether the question’s verb implies a clear completed state, such as "enacted into law," "filed for bankruptcy," "certified as winner," "publicly announced," "officially approved," "held an election," "generally available," "commercially available," or "open to the public";
+- whether the answer choices themselves make clear how partial cases should be treated.
+
+Classify the partial scenario as Resolved if the question clearly includes it, clearly excludes it, or gives a source, threshold, authority, example, exclusion, answer choice, completed-state wording, common interpretation, or ordinary convention that would decide it.
+
+Classify the partial scenario as Resolved when the partial scenario would obviously fall short of the event described. For example:
+- committee passage does not satisfy "enacted into law";
+- creditor talks do not satisfy "filed for bankruptcy";
+- a private beta does not satisfy "generally available";
+- an announcement does not satisfy "implemented" unless the question says announcement is enough;
+- a pilot does not satisfy "nationwide" or "all" coverage;
+- a partial settlement does not satisfy "settlement resolving all claims";
+- a source-defined or threshold-defined event is resolved by the source or threshold.
+
+Classify the partial scenario as Unresolved only if, after reading the full question and resolution criteria and applying ordinary interpretations, reasonable resolvers could still disagree about whether that partial version should count.
+
+3) Make the final decision.
+
+Return success=false if at least one realistic partial-satisfaction scenario is Unresolved.
+
+Return success=true if there are no realistic partial-satisfaction scenarios, or if all realistic partial-satisfaction scenarios are Resolved.
+
+Examples:
+
+Pair 1: Ban or restriction
+
+TRUE example:
+Question: "Will Brazil’s Supreme Federal Court order a nationwide suspension of access to X before 1 July 2026?"
+Result: success=true
+Explanation: The question specifies the authority, action, platform, and scope. A limited app-store removal, partial ISP restriction, or non-nationwide action would not satisfy the stated condition.
+
+FALSE example:
+Question: "Will X be banned in Brazil before 1 July 2026?"
+Result: success=false
+Explanation: "Banned" could realistically be partially satisfied by app-store removal, ISP blocking, temporary suspension, stayed order, or restriction affecting only some users. The question does not say which level of restriction counts.
+
+Pair 2: Product release
+
+TRUE example:
+Question: "Will OpenAI make GPT-6 generally available to ChatGPT Plus, Pro, or Enterprise users before 1 January 2027?"
+Result: success=true
+Explanation: The question specifies general availability to named user groups. A private beta, research preview, announcement without access, API-only release, or limited test would not create a halfway ambiguity.
+
+FALSE example:
+Question: "Will OpenAI release GPT-6 before 1 January 2027?"
+Result: success=false
+Explanation: "Release" could realistically be partially satisfied by a private preview, limited beta, API-only release, announcement without access, or rollout to a small subset of users.
+
+Pair 3: Layoffs or workforce reductions
+
+TRUE example:
+Question: "Will Company X announce layoffs affecting at least 5% of its full-time employees before 1 January 2027?"
+Result: success=true
+Explanation: The threshold and affected population resolve partial reductions. Smaller cuts, contractor-only cuts, canceled openings, or voluntary departures below the threshold do not count.
+
+FALSE example:
+Question: "Will Company X implement layoffs before 1 January 2027?"
+Result: success=false
+Explanation: "Layoffs" could realistically be partially satisfied by voluntary buyouts, contractor cuts, canceled roles, attrition plans, or a very small number of involuntary terminations.
+
+Pair 4: Settlement or dispute resolution
+
+TRUE example:
+Question: "Will Harvard University and the Trump administration publicly announce that they have reached a settlement resolving all claims in Case X before 1 January 2026?"
+Result: success=true
+Explanation: The question requires a public announcement of a settlement resolving all claims in the named case. A partial settlement, settlement in principle, pause, or resolution of only one issue would not satisfy it.
+
+FALSE example:
+Question: "Will Harvard and the Trump administration resolve their dispute before 1 January 2026?"
+Result: success=false
+Explanation: "Resolve their dispute" could realistically be partially satisfied by a settlement in principle, temporary pause, withdrawal of one claim, court ruling on one issue, or partial settlement.
+
+Pair 5: Legislation or policy implementation
+
+TRUE example:
+Question: "Will Bill X be enacted into law before 1 January 2027?"
+Result: success=true
+Explanation: Enactment into law is a clear counting point. Committee approval, passage by one chamber, or inclusion in a larger package that does not become law would not count.
+
+FALSE example:
+Question: "Will Congress advance Bill X before 1 January 2027?"
+Result: success=false
+Explanation: "Advance" could realistically be partially satisfied by committee passage, House passage, Senate passage, inclusion in a larger package, or enactment.
+
+TRUE example:
+Question: "Will Policy X be implemented nationwide for all public schools before 1 September 2027?"
+Result: success=true
+Explanation: The scope and implementation standard are specified. A pilot program, state-level rollout, temporary test, or implementation for only some public schools would not count.
+
+FALSE example:
+Question: "Will Policy X be implemented before 1 September 2027?"
+Result: success=false
+Explanation: "Implemented" could realistically mean partial, pilot-only, temporary, region-limited, or agency-limited implementation.
+
+Additional TRUE examples that should not be overflagged:
+
+Question: "Before 1 July 2026, will a major US retailer announce that it will begin rounding all domestic cash transactions to values denominated by more than one cent (e.g., round to the nearest nickel)?"
+Explanation: The phrase "all domestic cash transactions" excludes limited pilots or partial transaction policies. Criteria defining "major US retailer" and requiring a specific commencement date resolve common partial cases.
+
+Question: "Before 1 January 2026, will US federal legislation treating 'carried interest' as ordinary income for 2026 become law?"
+Explanation: The completed state is legislation becoming law. Criteria excluding mere eligibility changes without elimination resolve narrower carried-interest rule changes.
+
+Question: "Before 4 November 2025, will New York City Republican mayoral nominee Curtis Sliwa cease to be a candidate and/or endorse Andrew Cuomo?"
+Explanation: The endorsement pathway is specifically defined, and ordinary campaign usage governs candidacy. Reducing campaign activity while continuing as a candidate does not count.
+
+Question: "Will Walmart issue its own stablecoin or accept at least one type of stablecoin as payment for purchases in the US before 1 January 2027?"
+Explanation: The functional condition is defined: a USD-tied stablecoin must be usable for Walmart purchases in the US, in-store and/or online. Crypto transactions solely for asset exchange are excluded.
+
+Question: "In how many countries, excluding China, will Baidu's Apollo Go operate a commercial ride-hailing or taxi service open to the public that uses fully autonomous vehicles as of 31 December 2025?"
+Explanation: Criteria specify commercial service, public availability, payment, no backup drivers, treatment of subsidiaries or third parties, subsidies, and country boundaries. Limited geography within a country does not create unresolved partial satisfaction.
+
+Question: "In Little v. Hecox, will the Supreme Court rule that the district court abused its discretion or otherwise erred in issuing a preliminary injunction against enforcement of Idaho's Fairness in Women's Sports Act as applied to Hecox?"
+Explanation: Criteria specify the main partial case: if the Court decides the case without addressing the relevant issue, the question closes No. A narrow, mixed, procedural, or remand-based decision is resolved by whether the Court addresses the specified issue.
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+- success: boolean
+- explanation: string

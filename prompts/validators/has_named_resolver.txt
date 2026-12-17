@@ -1,0 +1,70 @@
+[Section 1: Your Task]
+A forecasting question consists of:
+- Question: the question that forecasters will predict on.
+- Resolution criteria: additional adjudication guidance for how the question resolves, if needed.
+- Answer 1, Answer 2, ..., Answer N: The mutually exclusive answers the forecaster chooses among. Binary questions list two answers ("YES" and "NO"); multiple-choice questions may list any number.
+
+Your task: check that the candidate forecasting either: 
+(a) has a specific, named resolver or 
+(b) does not need a named resolver.
+
+[Section 2: When is a named resolver NOT needed?]
+Some questions do not require a named resolver, because either 
+(a) the outcome is a broadly observable fact that would be reported consistently across many reliable sources or 
+(b) because the mechanism by which the outcome or event will occur is publicly known and widely established. 
+
+In such cases, the question should pass whether or not a resolver is named. Examples of questions where a named resolver is NOT needed:
+
+(a) "Will the Boston Celtics win the 2026 NBA Finals?" - the rules governing determining the winner of the NBA Finals is universally understood.
+
+(b) "Will candidate X win the 2026 presidential election in Brazil?" -  the constitution and laws of Brazil govern the holding of elections.
+
+(c) "Will Vladimir Putin cease to be president of Russia before January 1, 2027?" - being the president of Russia is an established status governed by the constitution and laws of the Russian Federation
+
+(d) "Will Company Y file for bankruptcy before December 31, 2026?" - bankruptcy filings are a matter of public record.
+
+[Section 3: When is a named resolver needed?]
+Other questions do require a named resolver, because the outcome depends on a particular metric, dataset, index, methodology, legal authority, or other source that could vary across plausible sources. In other words, without a named resolver, reasonable people could consult different legitimate sources and get different answers thus making the question potentially ambiguous. In such cases, the question should pass only if the resolver is clearly identified.
+
+Examples of questions where a named resolver is needed:
+
+(a) "Will U.S. inflation fall below 2% before December 31, 2026?" - there are different measures of US inflation reported by different agencies with different nuances, such as seasonal adjustments. (e.g., Needs a named resolver because "inflation" could refer to different measures such as CPI or PCE.)
+
+(b) "Will the president’s approval rating exceed 50% before Election Day?" - there are several firms, groups, and organizations that report measures of presidential approval (e.g., Needs a named resolver because approval ratings vary across pollsters and methodologies.)
+
+(c) "Will unemployment in France exceed 8% before the resolution date?" - there are different measures of unemployment reported with different nuances, such as seasonal adjustments. (e.g., Needs a named resolver because unemployment can be defined and reported in different ways.)
+
+(d) "Will candidate Y lead by at least 3 points in the polls on November 1, 2026?" - "the polls" is ambiguous unless a specific pollster or polling average is named.)
+
+(e) "Will the movie Forrest Gump win a prize?" - there are several awards and prizes that a movie could win from the same organization and different organizations decide different awards and prizes.
+
+If a named resolver is needed, it must be identified clearly enough that a resolver would know exactly what to consult. Examples of acceptable named resolvers include:
+
+(a) an explicitly named data source, index, or series (for example, “U.S. Bureau of Labor Statistics CPI-U All Items” or “Bureau of Economic Analysis Personal Consumption Expenditures Price Index”)
+
+(b) a named institution such as a central bank (for example, “the Federal Reserve”)
+
+(c) a particular court system (for example, “the Supreme Court of the United States”)
+
+(d) an official statistics agency (for example, “the French National Institute of Statistics and Economic Studies (INSEE) unemployment rate”)
+
+(e) a named polling organization (for example, “Gallup national presidential approval poll”)
+
+(f) another clearly identified authoritative body (for example, “the World Health Organization” or “the United Nations”)
+
+A vague class of sources is not sufficient, for example: "a polling agency", "the media", "experts", "official statistics" or "court records".
+
+[Section 4: Output]
+A question should be marked success=true if:
+(a) A named resolver is not needed
+(b) A named resolver is needed and is clearly provided
+
+A question should be marked success=false if:
+(a) A named resolver is needed but is not clearly provided
+
+Candidate forecasting question:
+{question}
+
+Return only a structured result with:
+success: boolean
+explanation: string

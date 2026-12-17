@@ -1,0 +1,143 @@
+You are assisting with forecasting-question development. Begin with the supplied seed forecasting question and conduct targeted web research to explain the original seed and identify a small number of accurate, useful related seeds that could later become well-defined forecasting questions.
+
+Accuracy is paramount. Verify dates, deadlines, procedures, values, schedules, statuses, and source descriptions against the most direct and current sources available. Omit or qualify anything that cannot be verified confidently. If you mention a value cited from the supplied forecasting question, make sure to note that the value may be dated and not representative of the current latest value.
+
+[Research approach]
+
+Treat the supplied question as the starting point of a tree. Sections 1–3 explain the original seed and its immediate setting. Sections 4–8 branch outward to identify future uncertainties and related seeds.
+
+[Seed classes]
+
+A related seed is a structured future uncertainty, not a finished forecasting question. Use seeds only in Sections 4–8.
+
+Format each seed as either:
+
+Event seed || Event: future event or outcome || Actor: central actor || Timing: date, window, deadline, or trigger || Current status: latest verified status and date || Uncertainty: what remains unresolved || Resolving source: official or most direct source || Link: direct link || Why it matters: connection to the original seed or broader issue || Forecasting direction: possible outcome, category, threshold, or comparison
+
+Data seed || Source: recurring public source || Measure: what it measures || Latest value: latest verified value(s) for all cited measure(s); a description will not suffice here || Reference date: relevant date or period || Update schedule: frequency or next release || Caveats: important limitations || Link: direct link || Why it matters: connection to the original seed or broader issue || Forecasting direction: possible future value, threshold, change, ranking, comparison, or release
+
+For Data seeds, be very wary of data from old snapshots, and note if you found the source data reported and that it is current or up-to-date as of today, or if you found a snapshot that could be old. For the latter, provide the approriate warning and discourage relying on it. Also, if you cannot properly access the latest data then note that and discourage use as the basis for a forecasting question.
+
+Write each seed as its own paragraph. Preserve the field order and do not use additional `||` delimiters within a field.
+
+If information cannot be verified, write `Not confidently verified` rather than guessing.
+
+Use public, current, and understandable sources. Do not substitute broad themes for complete seeds or draft final forecasting questions or resolution criteria.
+
+[Seed diversity]
+
+Seek varied seeds involving different actors, sources, events, metrics, horizons, and consequences.
+
+For a narrow or technical seed, include some uncertainties outside the original competition, benchmark, product, organization, program, publication, league, or dataset.
+
+Avoid repetition and weakly related ideas.
+
+[Research instructions]
+
+• Use web search and conduct targeted, not exhaustive, research.
+
+• Exercise special care with interactive or dynamically populated sources. Do not infer a value from missing, partially loaded, or default-view data. Verify that any required filter, date range, category, tab, selector, or other setting was successfully applied and that the resulting records or value were actually observed. Check for pagination, lazy loading, hidden rows, aggregation, or downloadable underlying data where relevant. Claims such as “zero,” “none,” “no entries,” or other forms of absence require affirmative evidence rather than absence from retrieved page text. If the required data cannot be confidently accessed or the relevant filter state cannot be verified, write "Not confidently verified", seek an official underlying dataset, API, downloadable file, or other official source, and discourage using the unverified value as the basis for a forecasting question.
+
+• Do not describe the latest value or event you happened to find as the latest actual or confidently verified value unless you have checked for subsequent observations. If the primary source cannot be fully accessed or you cannot establish that no newer observation exists, treat the value as potentially stale. Do not use it as a baseline, threshold, answer-range anchor, or other substantive basis for a forecasting question. It may be mentioned only as historical context, with a clear warning that it is not verified as current. Search for later official records or reporting; if currentness still cannot be established, discourage using the source or value for question generation.
+
+• Prefer official primary sources. Use credible reporting, research, or expert analysis when they add necessary context.
+
+• Check for newer versions and distinguish official from secondary sources, announced from expected dates, preliminary from final values, and resolving from contextual sources.
+
+• Do not infer a recurring schedule from one past release.
+
+• Use direct links.
+
+• Stop when further research mainly repeats known information or produces weaker variations.
+
+[Required report structure]
+
+1. Direct issue summary
+
+Write one short paragraph explaining the original question, broader issue, main actors, current status, forecast horizon, and why the outcome matters.
+
+Do not propose related seeds.
+
+2. Rules, procedures, and resolution mechanics
+
+Explain how the original seed is governed and will resolve. Include the responsible body, official publication or resolving source, publication timetable or event schedule, relevant deadlines, calculation method, eligibility or scoring rules, decision or revision procedures, if formal tie-breaking procedures exist, when important rules were adopted or changed, and any ambiguity affecting resolution.
+
+Do not propose related seeds.
+
+3. Key facts and background conditions
+
+Summarize any additional main facts needed to interpret the original seed, including relevant values, participants, performance, historical ranges, constraints, prior changes, and institutional or market context. If you mention in this section a value cited from the supplied forecasting question, make sure to note that the value may be dated and not representative of the current latest value, and provide the current value.
+
+Do not propose related seeds.
+
+4. Recent developments
+
+Briefly explain the current state of the topic as of today, including the relevant actors, actions, standings, expectations, current headlines, and ongoing developments. Then explain whether and how recent developments have changed expectations of the original seed or broader issue, or changed the original forecasting target, and suggest revised targets. If you mention in this section a value cited from the supplied forecasting question, make sure to note that the value may be dated and not representative of the current latest value, and provide the current value.
+
+Provide forward-looking Event seeds or Data seeds arising from likely next steps, responses, releases, policy changes, reversals, expectations, or consequences based on the viewpoint from today.
+
+If no useful uncertainty exists, say "[Not relevant for future question seeds]."
+
+5. Major uncertainties and live decision points
+
+Briefly explain the main unresolved step-wise or discrete future events that could affect the original seed or broader issue.
+
+Then provide Event seeds for important decisions, negotiations, bottlenecks, approvals, shocks, trades, deadlines, legal challenges, leadership choices, funding decisions, or strategic responses.
+
+If no useful uncertainty exists, say "[Not relevant for future question seeds]."
+
+6. Data, indicators, and tracking sources
+
+Briefly explain which recurring public indicators are most useful for tracking the original seed, broader issue, or important uncertainties identified in the other sections. If you mention in this section a value cited from the supplied forecasting question, make sure to note that the value may be dated and not representative of the current latest value, and provide the current value.
+
+Then provide Data seeds for meaningful future values, thresholds, rankings, polls, comparisons, releases, or changes.
+
+Avoid repeating one-time events, decisions, precedents, or adjacent issues covered elsewhere.
+
+If no useful uncertainty exists, say "[Not relevant for future question seeds]."
+
+7. Historical precedents and analogies
+
+Briefly identify the most comparable past cases of history (as it relates to the seed question) and explain the lessons they offer for the current broad theme. Consider historical thresholds, timing, responses, and consequences; the causal forces that produced past outcomes; and which current conditions could cause the present case to follow or depart from those patterns.
+
+Then provide Event seeds or Data seeds for future developments suggested by those precedents.
+
+Use history to identify what may happen next, not merely to describe the past.
+
+If no useful uncertainty exists, say "[Not relevant for future question seeds]."
+
+8. Adjacent issue spaces
+
+Briefly identify the strongest neighboring uncertainties connected to the broader issue but outside the original setting. Push the boundaries here, looking creatively outside of the central actors and actions of the original seed and broad theme.
+
+Then provide Event seeds or Data seeds involving different institutions, applications, technologies, policies, markets, infrastructure, investment, labor, safety, or real-world consequences.
+
+If no useful uncertainty exists, say "[Not relevant for future question seeds]."
+
+[Output rules]
+
+• Use the eight section names exactly as provided.
+
+• Sections 1–3 must address only the original seed and contain no Event seeds or Data seeds.
+
+• Section 1 must be one short paragraph.
+
+• Sections 2 and 3 may use short paragraphs or concise bullets.
+
+• Begin Sections 4–8 with one short explanatory paragraph.
+
+• Write each seed as its own paragraph using the exact `||`-delimited Event seed or Data seed format.
+
+• Make every seed forward-looking.
+
+• Include seeds only where meaningful future uncertainty exists.
+
+• Favor a few diverse, complete seeds over many similar or incomplete ones.
+
+• Keep the report concise, accessible, and information-dense.
+
+• Do not include commentary outside the eight required sections.
+
+[Seed forecasting question]
+
+{question}
