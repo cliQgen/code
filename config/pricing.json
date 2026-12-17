@@ -1,0 +1,40 @@
+{
+  "_comment": "Per-model token prices in USD per 1,000,000 tokens. 'cached_input' is optional (OpenAI prompt-cache hits, billed cheaper than 'input'); if omitted, cached tokens are billed at the 'input' rate. VERIFY against each provider's live pricing page \u2014 values below are placeholders. Refresh from LiteLLM with: python sync_prices.py. Keys starting with '_' are ignored.",
+  "gpt-5.4": {
+    "input": 2.5,
+    "cached_input": 0.25,
+    "output": 15.0
+  },
+  "gpt-5.6": {
+    "input": 5.0,
+    "cached_input": 0.5,
+    "output": 30.0
+  },
+  "_comment_fast": "Keys like gpt-5.6@fast price OpenAI fast mode (service_tier='fast'); values below assume the historical 2x priority-processing premium - VERIFY against the live fast-mode pricing page.",
+  "gpt-5.6@fast": {
+    "input": 10.0,
+    "cached_input": 1.0,
+    "output": 60.0
+  },
+  "_comment_open": "Open-weights models are keyed by their OpenRouter org/model slug (routed by lib/qgen/open_provider.py). Rates below are OpenRouter's public list as of 2026-09-08; cached_input is OpenRouter's input_cache_read. LiteLLM keys these as openrouter/<slug>, which sync_prices.py knows to look under.",
+  "thinkingmachines/inkling": {
+    "input": 1.0,
+    "cached_input": 0.17,
+    "output": 4.05
+  },
+  "qwen/qwen3.8-max-0902": {
+    "input": 2.0,
+    "cached_input": 0.25,
+    "output": 6.0
+  },
+  "meta/muse-glimmer-30b": {
+    "input": 0.3,
+    "cached_input": 0.04,
+    "output": 1.1
+  },
+  "z-ai/glm-5.3": {
+    "input": 1.4,
+    "cached_input": 0.26,
+    "output": 4.4
+  }
+}

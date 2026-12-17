@@ -1,0 +1,46 @@
+{
+  "output_dir": "output",
+  "timezone": "PDT",
+  "research_model": "gpt-6.1-sol",
+  "research_fast": null,
+  "research_effort": "medium",
+  "research_max_output_tokens": null,
+  "qgen_model": "gpt-6.1-sol",
+  "qgen_fast": null,
+  "qgen_effort": "medium",
+  "qgen_max_output_tokens": null,
+  "validator_model": "gpt-6.1-sol",
+  "validator_fast": null,
+  "validator_effort": "medium",
+  "validator_max_output_tokens": null,
+  "judge_model": "gpt-6.1-sol",
+  "judge_fast": null,
+  "judge_effort": "medium",
+  "judge_max_output_tokens": null,
+  "num_repair_attempts": 2,
+  "binomial": 0,
+  "multinomial": 0,
+  "ordinal": 0,
+  "select_best": false,
+  "select_best_threshold": 7.5,
+  "validators": {
+    "tomato_check": "prompts/validators/tomato_check.txt",
+    "partial_satisfaction_check": "prompts/validators/partial_satisfaction_check.txt",
+    "double_satisfaction_check": "prompts/validators/double_satisfaction_check.txt",
+    "appropriate_resolution_metric": "prompts/validators/appropriate_resolution_metric.txt",
+    "has_named_resolver": "prompts/validators/has_named_resolver.txt",
+    "has_resolution_date": "prompts/validators/has_resolution_date.txt",
+    "links_validator_live_functional_accurate_simple": {
+      "prompt": "prompts/validators/links_validator_live_functional_accurate_simple.txt",
+      "websearch_allowed": true
+    }
+  },
+  "judges": {
+    "clear_and_simple": "prompts/judges/clear_and_simple.txt",
+    "neutrality": "prompts/judges/neutrality.txt",
+    "decision_value_and_topic_framing": "prompts/judges/decision_value_and_topic_framing.txt",
+    "forecaster_value": "prompts/judges/forecaster_value.txt",
+    "context_framing": "prompts/judges/context_framing.txt",
+    "incrementally_insightful": "prompts/judges/incrementally_insightful.txt"
+  }
+}
